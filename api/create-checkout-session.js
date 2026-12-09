@@ -385,7 +385,7 @@ export default async function handler(req, res) {
         message: "After booking, we'll email you the exact venue address and everything you need to know before you go.",
       },
     },
-    success_url: 'https://www.bucketdays.co.uk/booking-success?session_id={CHECKOUT_SESSION_ID}',
+    success_url: 'https://www.bucketdays.co.uk/booking-success?session_id={CHECKOUT_SESSION_ID}&v=' + ((total - voucherApplied) / 100).toFixed(2),
     cancel_url: 'https://www.bucketdays.co.uk/?book=' + activityId,
   });
 

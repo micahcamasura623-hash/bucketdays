@@ -40,15 +40,20 @@
   (function () {
     var sid = new URLSearchParams(window.location.search).get('session_id');
     if (!sid) return; // direct visits and refreshes without a booking don't count
+    if (sid.indexOf('voucher_') === 0) return; // paid entirely by a gift voucher: the voucher sale was already counted
+    var val = parseFloat(new URLSearchParams(window.location.search).get('v'));
+    if (!(val > 0)) return;
     var key = 'bd_conv_' + sid;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
     gtag('event', 'conversion', {
       'send_to': 'AW-18507412210/7yCXCI3wlaAdEPLlgvlE',
+      'value': val,
       'currency': 'GBP',
       'transaction_id': sid
     });
   })();
 </script>
+<script src="/bd-consent.js" defer></script>
 </head>
 <body>
   <div class="card">

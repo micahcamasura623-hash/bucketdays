@@ -40,7 +40,7 @@ export default async function handler(req, res) {
           message: "After payment we'll email you the voucher code straight away. You can forward it to the person you're giving it to.",
         },
       },
-      success_url: 'https://www.bucketdays.co.uk/voucher-success.html',
+      success_url: 'https://www.bucketdays.co.uk/voucher-success.html?session_id={CHECKOUT_SESSION_ID}&v=' + pounds,
       cancel_url: 'https://www.bucketdays.co.uk/gift-vouchers.html',
     });
     res.status(200).json({ url: session.url });
