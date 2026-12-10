@@ -296,7 +296,7 @@ export default function App(){
       <Header onHome={goHome} onSection={goSection} />
       {view==="browse" ? <Browse onBook={startBooking} userLoc={userLoc} setUserLoc={setUserLoc} onSection={goSection}/> : <Booking key={(bookingActivity&&bookingActivity.id)+"-"+(bookingPc||"")} activity={bookingActivity} initialPostcode={bookingPc} userLoc={userLoc} onSwitch={startBooking} onBack={goBack} />}
      {/* CONTACT */}
-<section id="contact" className="contact">
+<section id="contact" className="contact" style={view==="book"?{display:"none"}:undefined}>
   <div className="contact-in">   
     <h2 className="contact-h2">Get in touch</h2>
     <p className="contact-sub">Questions about a booking, a provider partnership, or anything else — send us a message and we'll get back to you.</p>
@@ -363,7 +363,7 @@ function Footer(){
           <div><h4>Explore</h4><a href="/gift-vouchers.html" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>Gift vouchers</a><a href="/guides/" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>Guides</a><a href="mailto:hello@bucketdays.co.uk" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>hello@bucketdays.co.uk</a><a href="/refunds.html" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>Refunds</a><a href="/terms.html" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>Terms</a><a href="/privacy.html" style={{display:"block",fontSize:"14px",color:"#D6DAE6",marginBottom:"8px",textDecoration:"none"}}>Privacy</a></div>
         </div>
       </div>
-      <div className="ftr-base">Prototype · “Book now” activities run through our calendar; others link to trusted partners. Prices indicative.<div style={{ marginTop:8, fontSize:12, opacity:0.8 }}>BucketDays is a trading name of Hearthlight Ventures Limited. Registered in England and Wales, company number 17578570. Registered office: South Ealing Road, London W5 4QL.</div></div>
+      <div className="ftr-base">Activities marked “Book now” are booked and paid for on BucketDays; others link to trusted partners. Prices are per person.<div style={{ marginTop:8, fontSize:12, opacity:0.8 }}>BucketDays is a trading name of Hearthlight Ventures Limited. Registered in England and Wales, company number 17578570. Registered office: South Ealing Road, London W5 4QL.</div></div>
     </footer>
   );
 }
@@ -690,6 +690,13 @@ function AreaPlanner({areaCode,onPickArea,userLoc,setUserLoc}){
   );
 }
 
+// Town/area for a venue, taken from the end of its address (e.g. "..., Epsom KT18 6LP" -> "Epsom")
+function venueArea(v){
+  if(!v||!v.address) return "";
+  const last=String(v.address).split(",").pop().replace(v.postcode||"","").trim();
+  return /^[A-Za-z .'-]{2,30}$/.test(last)?last:"";
+}
+
 function Booking({activity,onBack,initialPostcode,onSwitch,userLoc}){
   const venueList = VENUES[activity.id] || null;
   const [step,setStep]=useState(1);
@@ -837,7 +844,8 @@ function Booking({activity,onBack,initialPostcode,onSwitch,userLoc}){
         <div>
           <p className="eyebrow" style={{margin:"0 0 4px"}}>Book · {activity.cat}</p>
           <h1 className="book-h1">{activity.name}</h1>
-          {(venue || !needsVenue) && <p style={{color:C.muted,margin:"4px 0 0"}}>📍 {venue ? venue.postcode : activity.area}</p>}
+          {(venue || !needsVenue) && <p style={{color:C.muted,margin:"4px 0 0"}}>📍 {venue ? ((venueArea(venue)?venueArea(venue)+" · ":"")+venue.postcode) : activity.area}</p>}
+          <p style={{color:C.muted,margin:"6px 0 0",fontSize:14}}><strong style={{color:C.ink}}>from £{displayPrice(activity)}</strong> per person · ✓ Full refund up to 14 days before · 🔒 Secure payment via Stripe</p>
         </div>
       </div>
 
@@ -866,7 +874,7 @@ function Booking({activity,onBack,initialPostcode,onSwitch,userLoc}){
                   <option value="">Select a postcode / location…</option>
                   {sortedVenues.map(v=>{
                     const d=distFromUser(v);
-                    return <option key={v.id} value={v.id}>{v.postcode}{d!=null?` · ${fmtMi(d)} from you`:""}</option>;
+                    return <option key={v.id} value={v.id}>{venueArea(v)?venueArea(v)+" · ":""}{v.postcode}{d!=null?` · ${fmtMi(d)} from you`:""}</option>;
                   })}
                 </select>
               </label>
