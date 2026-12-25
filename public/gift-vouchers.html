@@ -108,6 +108,13 @@
           if (!custom) amount = Number(b.dataset.a); else customInput.focus();
         });
       });
+      var qa = Number(new URLSearchParams(location.search).get('amount'));
+      if (Number.isInteger(qa) && qa >= 20 && qa <= 500) {
+        var m = document.querySelector('.amt[data-a="' + qa + '"]');
+        if (m) { m.click(); }
+        else { document.querySelector('.amt[data-a="custom"]').click(); customInput.value = String(qa); }
+        customInput.blur();
+      }
       buy.addEventListener('click', async function () {
         err.hidden = true;
         var a = custom ? Number(customInput.value.replace(/[^0-9]/g, '')) : amount;
