@@ -612,7 +612,7 @@ function buildAreas(){
     }).filter(Boolean).sort((x,y)=>x.a.name.localeCompare(y.a.name));
     return {code, label:AREA_LABELS[code]||code, items};
   }).filter(g=>g.items.length>=2);
-  out.sort((x,y)=> (x.code==="LONDON"?-1:0)-(y.code==="LONDON"?-1:0) || y.items.length-x.items.length || x.label.localeCompare(y.label));
+  out.sort((x,y)=> (x.code==="LONDON"?-1:0)-(y.code==="LONDON"?-1:0) || (LONDON_AREAS.includes(x.code)?0:1)-(LONDON_AREAS.includes(y.code)?0:1) || y.items.length-x.items.length || x.label.localeCompare(y.label));
   return out;
 }
 const AREAS = buildAreas();
@@ -676,7 +676,7 @@ function AreaPlanner({areaCode,onPickArea,userLoc,setUserLoc}){
         <div className="areas-chips" role="group" aria-label="Areas">
           {AREAS.filter((g,i)=>showAllAreas || i<6 || g.code===areaCode).map(g=>(
             <button key={g.code} className={`chip ${g.code===areaCode?"on":""}`} aria-pressed={g.code===areaCode} onClick={()=>{setNote("");onPickArea(g.code===areaCode?null:g.code);}}>
-              {g.label}{g.code!=="LONDON" && <span className="areas-code"> ({g.code})</span>} · {g.items.length}
+              {g.label} · {g.items.length}
             </button>
           ))}
           {AREAS.length>6 && (
@@ -685,6 +685,10 @@ function AreaPlanner({areaCode,onPickArea,userLoc,setUserLoc}){
             </button>
           )}
         </div>
+        <a className="areas-gift" href="/last-minute-gift.html">
+          <div><b>Not sure what they'd like? Give a gift voucher.</b><br /><span>From £20, emailed to you in minutes, valid 12 months on any activity.</span></div>
+          <em>Send a voucher →</em>
+        </a>
       </div>
     </section>
   );
@@ -1239,14 +1243,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid ${C.b
 .hero-cta a{text-decoration:none;display:inline-block}
 
 /* plan a day by area */
-.areas{background:${C.cream};padding:56px 22px}
+.areas{background:${C.cream};padding:48px 22px 30px}
 .areas-in{max-width:1180px;margin:0 auto}
 .areas-h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);text-transform:uppercase;margin:0 0 10px;color:${C.ink}}
 .areas-sub{color:${C.muted};max-width:620px;margin:0 0 20px;line-height:1.55}
 .areas-find{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .areas-input{max-width:320px;flex:1 1 220px}
 .areas-note{color:${C.coral};font-size:14px;margin:0 0 12px}
-.areas-chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 18px}
+.areas-chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 0}
+.areas-gift{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 18px;background:${C.ink};color:#fff;border-radius:14px;text-decoration:none}
+.areas-gift b{font-size:16px}.areas-gift span{color:#D6DAE6;font-size:14px}.areas-gift em{font-style:normal;font-weight:700;color:${C.coral}}
 .areas-more{border-style:dashed;font-weight:600}
 .voucher-box{margin-top:16px;padding:14px;border:1px dashed ${C.line};border-radius:12px;background:${C.cream}}
 .areas-code{opacity:.65;font-weight:500}
