@@ -373,6 +373,7 @@ function Browse({onBook,userLoc,setUserLoc,onSection}){
   const [cat,setCat]=useState("All");
   const [maxPrice,setMaxPrice]=useState(250);
   const [beginnerOnly,setBeginner]=useState(false);
+  const [showFilters,setShowFilters]=useState(false);
   const [soloOnly,setSolo]=useState(false);
   const [q,setQ]=useState("");
   const [word,setWord]=useState(0);
@@ -452,7 +453,10 @@ function Browse({onBook,userLoc,setUserLoc,onSection}){
         <nav className="chips" aria-label="Categories">
           {CATEGORIES.map(c=> <button key={c} className={`chip ${cat===c?"on":""}`} onClick={()=>setCat(c)}>{c}</button> )}
         </nav>
-        <div className="filters">
+        <button type="button" className="filters-toggle" onClick={()=>setShowFilters(v=>!v)} aria-expanded={showFilters}>
+          {showFilters?"Hide filters":"Filters"}{(maxPrice<250||beginnerOnly||soloOnly) && !showFilters ? " · on" : ""} <span aria-hidden="true">{showFilters?"▴":"▾"}</span>
+        </button>
+        <div className="filters" style={showFilters?undefined:{display:"none"}}>
           <div className="slider">
             <span>Max price <strong>£{maxPrice}</strong></span>
             <input type="range" min="15" max="250" step="5" value={maxPrice} onChange={e=>setMaxPrice(+e.target.value)} aria-label="Maximum price" />
@@ -676,7 +680,7 @@ function AreaPlanner({areaCode,onPickArea,userLoc,setUserLoc}){
         <div className="areas-chips" role="group" aria-label="Areas">
           {AREAS.filter((g,i)=>showAllAreas || i<6 || g.code===areaCode).map(g=>(
             <button key={g.code} className={`chip ${g.code===areaCode?"on":""}`} aria-pressed={g.code===areaCode} onClick={()=>{setNote("");onPickArea(g.code===areaCode?null:g.code);}}>
-              {g.label} · {g.items.length}
+              {g.label} · {g.items.length} {g.items.length===1?"activity":"activities"}
             </button>
           ))}
           {AREAS.length>6 && (
@@ -1103,7 +1107,7 @@ body{margin:0}
 
 /* wrap */
 .wrap{max-width:1180px;margin:0 auto;padding:10px 22px 50px}
-.search{width:100%;padding:15px 18px;border-radius:13px;border:1px solid ${C.line};font-size:15px;margin-bottom:18px;background:#fff}
+.search{width:100%;padding:15px 18px;border-radius:13px;border:1px solid ${C.line};font-size:15px;margin-bottom:18px;margin-top:8px;background:#fff}
 .search:focus{outline:2px solid ${C.blue};outline-offset:1px}
 
 .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
@@ -1111,6 +1115,7 @@ body{margin:0}
 .chip:hover{border-color:${C.coral}}
 .chip.on{background:${C.ink};color:#fff;border-color:${C.ink}}
 
+.filters-toggle{background:none;border:0;padding:0;margin:0 0 16px;font:inherit;font-size:14px;font-weight:600;color:${C.ink};cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .filters{display:flex;gap:24px;flex-wrap:wrap;align-items:center;padding:16px 20px;background:${C.cream};border-radius:14px;margin-bottom:30px}
 .slider{display:flex;flex-direction:column;gap:5px;min-width:210px}
 .slider span{font-size:13px;color:${C.muted}}.slider strong{color:${C.ink}}
