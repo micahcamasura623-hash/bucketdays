@@ -74,6 +74,11 @@
     .faq-q { font-weight:700; margin:20px 0 6px; font-size:17px; }
     footer { border-top:1px solid var(--line); padding:24px 22px; text-align:center; color:var(--muted); font-size:13px; }
     a { color:var(--blue); }
+      .hdr-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:0 auto}
+    .hdr-links{display:flex;gap:22px;align-items:center}
+    .hdr-links a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;font-family:'Inter',sans-serif}
+    .hdr-links a:hover{color:var(--coral)}
+    @media (max-width:640px){.hdr-links{gap:16px}.hdr-links .opt{display:none}}
   </style>
 <script src="/bd-consent.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -82,7 +87,16 @@
 </head>
 <body>
   <header>
-    <a href="https://www.bucketdays.co.uk"><img src="/logo-white.png" alt="BucketDays" style="height:36px;width:auto;display:block;" /></a>
+    <div class="hdr-nav">
+      <a href="https://www.bucketdays.co.uk"><img src="/logo-white.png" alt="BucketDays" style="height:36px;width:auto;display:block;" /></a>
+      <nav class="hdr-links" aria-label="Main">
+        <a href="/experiences">Experiences</a>
+        <a class="opt" href="/how-it-works">How It Works</a>
+        <a href="/gift-vouchers.html">Gift Vouchers</a>
+        <a class="opt" href="/guides/">Guides</a>
+        <a class="opt" href="/contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <div class="wrap">
