@@ -916,6 +916,7 @@ function Booking({activity,onBack,initialPostcode,onSwitch,userLoc}){
               })}
             </div>
           </div>
+          <p style={{color:C.muted,fontSize:13,margin:"10px 0 0"}}>Dates and times depend on availability. We confirm your booking by email, and if we can't confirm your date we'll offer another or a full refund.</p>
           {loadingSlots && <p style={{color:C.muted,fontSize:14}}>Loading availability…</p>}
           {!loadingSlots && sel && (
             <div style={{marginTop:18}}>
