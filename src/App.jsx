@@ -390,13 +390,13 @@ function Browse({onBook,userLoc,setUserLoc,onSection}){
 
   const results=useMemo(()=>ACTIVITIES.filter(a=>{
     if(cat!=="All"&&a.cat!==cat) return false;
-    if(a.price>maxPrice) return false;
+    if(displayPrice(a)>maxPrice) return false;
     if(beginnerOnly&&!a.beginner) return false;
     if(soloOnly&&!a.solo) return false;
     if(areaIds&&!areaIds.has(a.id)) return false;
     if(q&&!`${a.name} ${a.area} ${a.blurb}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
-  }).sort((x,y)=>x.price-y.price),[cat,maxPrice,beginnerOnly,soloOnly,q,areaCode]);
+  }).sort((x,y)=>displayPrice(x)-displayPrice(y)),[cat,maxPrice,beginnerOnly,soloOnly,q,areaCode]);
   // nearest first when the customer has told us where they are
   const nearMap = {};
   if(userLoc) activitiesNear(userLoc).forEach(n=>{ nearMap[n.a.id]=n.opts[0].mi; });
