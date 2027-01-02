@@ -689,9 +689,9 @@ function AreaPlanner({areaCode,onPickArea,userLoc,setUserLoc}){
             </button>
           )}
         </div>
-        <a className="areas-gift" href="/last-minute-gift.html">
-          <div><b>Not sure what they'd like? Give a gift voucher.</b><br /><span>From £20, emailed to you in minutes, valid 12 months on any activity.</span></div>
-          <em>Send a voucher →</em>
+        <a className="areas-gift" href="/valentines-day-gift.html">
+          <div><b>Valentine's Day is Sunday 14 February. Give an experience.</b><br /><span>Gift vouchers from £20, emailed in minutes, valid 12 months on any activity.</span></div>
+          <em>Valentine's gifts →</em>
         </a>
       </div>
     </section>
